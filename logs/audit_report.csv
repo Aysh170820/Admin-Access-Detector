@@ -1,0 +1,13 @@
+user_id,username,risk_score,risk_level,violation_count,severities,policy_ids
+U002,bob.smith,100,critical,4,critical|critical|critical|critical,P001|P002|P010|LMJ-L001
+U003,carol.jones,65,high,2,violation|critical,P004|P010
+U004,dave.wilson,100,critical,2,critical|critical,P006|P010
+U005,eve.martinez,50,high,2,violation|warning,P004|P007
+U006,frank.nguyen,100,critical,4,warning|violation|critical|violation,P007|P009|P010|LMJ-J001
+U007,grace.kim,100,critical,3,violation|critical|violation,P003|P010|LMJ-M001
+U008,henry.patel,75,critical,2,warning|critical,P005|P010
+U009,iris.taylor,45,high,1,critical,P010
+U010,james.brown,70,critical,2,violation|critical,P004|P010
+U011,karen.white,50,high,2,violation|warning,P004|P005
+U012,leo.garcia,70,critical,2,violation|critical,P008|P010
+U013,mia.johnson,90,critical,2,critical|critical,LMJ-L001|LMJ-L002

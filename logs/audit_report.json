@@ -1,0 +1,519 @@
+{
+  "summary": {
+    "generated_at": "2026-06-29T12:09:05.125788",
+    "total_users_audited": 14,
+    "users_with_violations": 12,
+    "clean_users": 2,
+    "violation_rate_pct": 85.7,
+    "by_severity": {
+      "info": 0,
+      "warning": 0,
+      "violation": 2,
+      "critical": 10
+    },
+    "by_risk_level": {
+      "low": 0,
+      "medium": 0,
+      "high": 4,
+      "critical": 8
+    }
+  },
+  "alerts": [
+    {
+      "alert_id": "ALT-U002-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125171",
+      "user_id": "U002",
+      "username": "bob.smith",
+      "risk_score": 100,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 4,
+      "violations": [
+        {
+          "policy_id": "P001",
+          "policy_name": "Terminated User Active Access",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "Terminated user 'bob.smith' still holds 1 role(s) and 0 extra permission(s).",
+          "evidence": {
+            "roles": [
+              "system_admin"
+            ],
+            "extra_permissions": [],
+            "termination_date": "2026-06-24 12:09:05.124068"
+          }
+        },
+        {
+          "policy_id": "P002",
+          "policy_name": "Leaver Retaining Privileged Roles",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "Leaver 'bob.smith' still holds admin role(s): system_admin",
+          "evidence": {
+            "admin_roles": [
+              "system_admin"
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'bob.smith' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        },
+        {
+          "policy_id": "LMJ-L001",
+          "policy_name": "Leaver: Active Access Not Revoked",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "Leaver/terminated user 'bob.smith' still has 1 role(s) and 0 permission(s) active.",
+          "evidence": {
+            "roles": [
+              "system_admin"
+            ],
+            "extra_permissions": [],
+            "termination_date": "2026-06-24 12:09:05.124068"
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U003-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125280",
+      "user_id": "U003",
+      "username": "carol.jones",
+      "risk_score": 65,
+      "risk_level": "high",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P004",
+          "policy_name": "Separation of Duties (SoD) Violation",
+          "severity": "violation",
+          "recommended_action": "alert",
+          "description": "SoD conflict: 'carol.jones' holds both 'finance_approver' and 'finance_requester'.",
+          "evidence": {
+            "conflicting_roles": [
+              "finance_approver",
+              "finance_requester"
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'carol.jones' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "approve_finance"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U004-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125328",
+      "user_id": "U004",
+      "username": "dave.wilson",
+      "risk_score": 100,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P006",
+          "policy_name": "Privileged User Without MFA",
+          "severity": "critical",
+          "recommended_action": "suspend",
+          "description": "Privileged user 'dave.wilson' does not have MFA enabled.",
+          "evidence": {
+            "is_privileged": true,
+            "mfa_enabled": false
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'dave.wilson' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U005-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125362",
+      "user_id": "U005",
+      "username": "eve.martinez",
+      "risk_score": 50,
+      "risk_level": "high",
+      "highest_severity": "violation",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P004",
+          "policy_name": "Separation of Duties (SoD) Violation",
+          "severity": "violation",
+          "recommended_action": "alert",
+          "description": "SoD conflict: 'eve.martinez' holds both 'developer' and 'prod_deployer'.",
+          "evidence": {
+            "conflicting_roles": [
+              "developer",
+              "prod_deployer"
+            ]
+          }
+        },
+        {
+          "policy_id": "P007",
+          "policy_name": "Stale Access Review",
+          "severity": "warning",
+          "recommended_action": "require_review",
+          "description": "Privileged user 'eve.martinez' access review is overdue (120 days).",
+          "evidence": {
+            "days_since_review": 120,
+            "threshold_days": 90
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U006-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125395",
+      "user_id": "U006",
+      "username": "frank.nguyen",
+      "risk_score": 100,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 4,
+      "violations": [
+        {
+          "policy_id": "P007",
+          "policy_name": "Stale Access Review",
+          "severity": "warning",
+          "recommended_action": "require_review",
+          "description": "Privileged user 'frank.nguyen' access review is overdue (never reviewed days).",
+          "evidence": {
+            "days_since_review": null,
+            "threshold_days": 90
+          }
+        },
+        {
+          "policy_id": "P009",
+          "policy_name": "Joiner Over-Provisioned",
+          "severity": "violation",
+          "recommended_action": "alert",
+          "description": "Joiner 'frank.nguyen' (7 days old) has high-risk roles: system_admin",
+          "evidence": {
+            "days_since_join": 7,
+            "risky_roles": [
+              "system_admin"
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'frank.nguyen' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        },
+        {
+          "policy_id": "LMJ-J001",
+          "policy_name": "Joiner: High-Risk Role Assigned Too Early",
+          "severity": "violation",
+          "recommended_action": "require_review",
+          "description": "New joiner 'frank.nguyen' (7 days old) already has high-risk roles: system_admin",
+          "evidence": {
+            "days_since_join": 7,
+            "high_risk_roles": [
+              "system_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U007-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125526",
+      "user_id": "U007",
+      "username": "grace.kim",
+      "risk_score": 100,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 3,
+      "violations": [
+        {
+          "policy_id": "P003",
+          "policy_name": "Mover Retaining Old Department Roles",
+          "severity": "violation",
+          "recommended_action": "require_review",
+          "description": "Mover 'grace.kim' (now in Engineering) retains roles from other departments: Finance",
+          "evidence": {
+            "current_department": "Engineering",
+            "stale_roles": [
+              {
+                "role": "finance_approver",
+                "dept": "Finance"
+              }
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'grace.kim' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "approve_finance"
+            ]
+          }
+        },
+        {
+          "policy_id": "LMJ-M001",
+          "policy_name": "Mover: Stale Roles From Previous Department",
+          "severity": "violation",
+          "recommended_action": "require_review",
+          "description": "'grace.kim' moved to 'Engineering' but retains roles from other department(s): Finance",
+          "evidence": {
+            "current_department": "Engineering",
+            "stale_roles": [
+              {
+                "name": "finance_approver",
+                "dept": "Finance"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U008-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125558",
+      "user_id": "U008",
+      "username": "henry.patel",
+      "risk_score": 75,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P005",
+          "policy_name": "Excessive Admin Privilege",
+          "severity": "warning",
+          "recommended_action": "flag",
+          "description": "'henry.patel' holds 3 admin roles: system_admin, db_admin, prod_deployer",
+          "evidence": {
+            "admin_roles": [
+              "system_admin",
+              "db_admin",
+              "prod_deployer"
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'henry.patel' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U009-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125587",
+      "user_id": "U009",
+      "username": "iris.taylor",
+      "risk_score": 45,
+      "risk_level": "high",
+      "highest_severity": "critical",
+      "violation_count": 1,
+      "violations": [
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'iris.taylor' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "wildcard_all"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U010-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125613",
+      "user_id": "U010",
+      "username": "james.brown",
+      "risk_score": 70,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P004",
+          "policy_name": "Separation of Duties (SoD) Violation",
+          "severity": "violation",
+          "recommended_action": "alert",
+          "description": "SoD conflict: 'james.brown' holds both 'system_admin' and 'auditor'.",
+          "evidence": {
+            "conflicting_roles": [
+              "system_admin",
+              "auditor"
+            ]
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'james.brown' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U011-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125691",
+      "user_id": "U011",
+      "username": "karen.white",
+      "risk_score": 50,
+      "risk_level": "high",
+      "highest_severity": "violation",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P004",
+          "policy_name": "Separation of Duties (SoD) Violation",
+          "severity": "violation",
+          "recommended_action": "alert",
+          "description": "SoD conflict: 'karen.white' holds both 'hr_admin' and 'payroll_admin'.",
+          "evidence": {
+            "conflicting_roles": [
+              "hr_admin",
+              "payroll_admin"
+            ]
+          }
+        },
+        {
+          "policy_id": "P005",
+          "policy_name": "Excessive Admin Privilege",
+          "severity": "warning",
+          "recommended_action": "flag",
+          "description": "'karen.white' holds 2 admin roles: hr_admin, payroll_admin",
+          "evidence": {
+            "admin_roles": [
+              "hr_admin",
+              "payroll_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U012-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125724",
+      "user_id": "U012",
+      "username": "leo.garcia",
+      "risk_score": 70,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "P008",
+          "policy_name": "Dormant Privileged Account",
+          "severity": "violation",
+          "recommended_action": "require_review",
+          "description": "Dormant privileged account 'leo.garcia' has been inactive for 60 days.",
+          "evidence": {
+            "inactive_days": 60
+          }
+        },
+        {
+          "policy_id": "P010",
+          "policy_name": "Wildcard / Super-Admin Permission",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "User 'leo.garcia' holds wildcard/super-admin permissions.",
+          "evidence": {
+            "wildcard_permissions": [
+              "system_admin"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "alert_id": "ALT-U013-20260629120905",
+      "timestamp": "2026-06-29T12:09:05.125753",
+      "user_id": "U013",
+      "username": "mia.johnson",
+      "risk_score": 90,
+      "risk_level": "critical",
+      "highest_severity": "critical",
+      "violation_count": 2,
+      "violations": [
+        {
+          "policy_id": "LMJ-L001",
+          "policy_name": "Leaver: Active Access Not Revoked",
+          "severity": "critical",
+          "recommended_action": "revoke",
+          "description": "Leaver/terminated user 'mia.johnson' still has 1 role(s) and 0 permission(s) active.",
+          "evidence": {
+            "roles": [
+              "analyst"
+            ],
+            "extra_permissions": [],
+            "termination_date": "2026-06-26 12:09:05.124068"
+          }
+        },
+        {
+          "policy_id": "LMJ-L002",
+          "policy_name": "Leaver: Account Still Active",
+          "severity": "critical",
+          "recommended_action": "suspend",
+          "description": "Terminated user 'mia.johnson' account status is still ACTIVE.",
+          "evidence": {
+            "account_status": "active"
+          }
+        }
+      ]
+    }
+  ]
+}
