@@ -1,11 +1,17 @@
 """
-Admin Access Detector — entry point.
+AWS IAM Access Detector — entry point.
 
-Run:
-    python main.py
-    python main.py --output json
-    python main.py --output csv
-    python main.py --output all
+Run with mock data (no AWS credentials needed):
+    python3 main.py
+
+Run against real AWS account:
+    python3 main.py --live
+    python3 main.py --live --profile my-aws-profile --region us-east-1
+
+Output options:
+    python3 main.py --output scores      # identity score card only
+    python3 main.py --output violations  # violations only
+    python3 main.py --output all         # full report + save JSON + CSV
 """
 import argparse
 import sys
@@ -13,58 +19,58 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 
-from src.detector import AdminAccessDetector
-from src.alerts.alert_manager import FileAlertChannel, ConsoleAlertChannel
-from src.models.policy import PolicySeverity
-from data.sample_data import SAMPLE_USERS
+from src.aws.iam_detector import AWSIAMDetector
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Admin Access Detector")
+    parser = argparse.ArgumentParser(description="AWS IAM Access Detector")
+    parser.add_argument("--live", action="store_true",
+                        help="Connect to real AWS (requires boto3 + credentials)")
+    parser.add_argument("--profile", default=None, help="AWS profile name")
+    parser.add_argument("--region", default="us-east-1", help="AWS region")
     parser.add_argument(
         "--output",
-        choices=["console", "json", "csv", "all"],
-        default="console",
-        help="Report output format (default: console)",
-    )
-    parser.add_argument(
-        "--min-severity",
-        choices=["info", "warning", "violation", "critical"],
-        default="warning",
-        help="Minimum severity to alert on (default: warning)",
+        choices=["summary", "scores", "violations", "all"],
+        default="all",
+        help="Report output type (default: all)",
     )
     args = parser.parse_args()
 
-    severity_map = {
-        "info": PolicySeverity.INFO,
-        "warning": PolicySeverity.WARNING,
-        "violation": PolicySeverity.VIOLATION,
-        "critical": PolicySeverity.CRITICAL,
-    }
+    print("\n  AWS IAM Access Detector")
+    print("  " + "=" * 40)
 
-    channels = [
-        ConsoleAlertChannel(),
-        FileAlertChannel("logs/alerts.jsonl"),
-    ]
+    if args.live:
+        print("  Mode: LIVE  (connecting to AWS...)\n")
+        try:
+            from src.aws.iam_fetcher import IAMFetcher
+            fetcher = IAMFetcher(profile_name=args.profile, region=args.region)
+            identities = fetcher.fetch_all_users()
+        except ImportError:
+            print("  ERROR: boto3 not installed. Run: pip install boto3")
+            sys.exit(1)
+        except Exception as exc:
+            print(f"  ERROR fetching from AWS: {exc}")
+            sys.exit(1)
+    else:
+        print("  Mode: MOCK  (using simulated IAM data — run with --live for real AWS)\n")
+        from src.aws.mock_fetcher import MOCK_USERS
+        identities = MOCK_USERS
 
-    detector = AdminAccessDetector(alert_channels=channels)
-    detector.alert_manager.min_severity = severity_map[args.min_severity]
+    detector = AWSIAMDetector()
+    report = detector.run(identities)
 
-    print("\n  Starting Admin Access Detector scan...\n")
-    report = detector.run(SAMPLE_USERS)
-
-    if args.output == "console":
+    if args.output == "summary":
         report.print_summary()
-    elif args.output == "json":
+    elif args.output == "scores":
         report.print_summary()
-        report.save_json("logs/audit_report.json")
-    elif args.output == "csv":
+        report.print_identity_scores()
+    elif args.output == "violations":
         report.print_summary()
-        report.save_csv("logs/audit_report.csv")
+        report.print_violations()
     elif args.output == "all":
-        report.print_detailed()
-        report.save_json("logs/audit_report.json")
-        report.save_csv("logs/audit_report.csv")
+        report.print_full()
+        report.save_json("logs/iam_audit_report.json")
+        report.save_csv("logs/iam_audit_report.csv")
 
 
 if __name__ == "__main__":
